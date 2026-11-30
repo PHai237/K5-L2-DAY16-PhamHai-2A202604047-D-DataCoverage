@@ -1,0 +1,33 @@
+{
+  "torch": "2.15.0+cpu",
+  "timm": "1.0.31",
+  "device": "cpu",
+  "model": "hf_hub:timm/vit_small_patch16_dinov3.lvd1689m",
+  "input_config": {
+    "input_size": [
+      3,
+      256,
+      256
+    ],
+    "interpolation": "bicubic",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "crop_pct": 1.0,
+    "crop_mode": "center"
+  },
+  "phash_max": 8,
+  "dino_min": 0.95,
+  "seed": 16,
+  "phash_seconds": 2.9064445000003616,
+  "dino_seconds_including_load": 127.61079479999898,
+  "total_pairs": 4005,
+  "review_pairs": 24
+}

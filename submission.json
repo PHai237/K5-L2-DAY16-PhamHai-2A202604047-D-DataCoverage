@@ -1,0 +1,33 @@
+{
+  "schema": "day16-codex-v1",
+  "group_id": "",
+  "track": "D",
+  "status": "partial",
+  "protocol": {
+    "pool": "Wikimedia traffic clips, 6 short segments x 15 frames",
+    "evaluation_unit": "scene",
+    "baseline": {
+      "name": "Đếm số ảnh theo ô",
+      "seed": null
+    },
+    "proposed": {
+      "name": "Đếm cảnh đã xác minh, hỗ trợ rà soát bằng pHash và DINOv3",
+      "seed": null
+    },
+    "split_rule": "Hai cách đếm dùng cùng kho ảnh và quota.",
+    "verification_rule": "Xác minh metadata và xem cặp ảnh; đối chiếu pHash và DINOv3 với nhãn người kiểm.",
+    "scene_basis": "verified",
+    "coverage_axes": [
+      "anh_sang",
+      "loai_duong"
+    ],
+    "grouping_rule": "Gộp theo mã cảnh đã xác minh; điểm tương đồng chỉ hỗ trợ phát hiện gần trùng.",
+    "pair_comparison": {
+      "model": "hf_hub:timm/vit_small_patch16_dinov3.lvd1689m",
+      "phash_hamming_max": 8,
+      "dino_cosine_min": 0.95,
+      "seed": 16,
+      "sampling": "up to 6 per joint prediction stratum; random fill to 24"
+    }
+  }
+}

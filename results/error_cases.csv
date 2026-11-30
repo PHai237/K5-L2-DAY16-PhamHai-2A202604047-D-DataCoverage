@@ -1,0 +1,10 @@
+﻿pair_id,left_id,right_id,phash_distance,dino_cosine,phash_pred,dino_pred,grouped,near_duplicate,notes
+P03,S03-F000024,S03-F000042,6,0.93811327,true,false,true,true,
+P04,S05-F000024,S05-F000042,20,0.98820108,false,true,true,false,
+P10,S04-F000009,S04-F000039,14,0.98584265,false,true,true,false,
+P12,S04-F000021,S04-F000042,10,0.98882377,false,true,true,false,lỗi ảnh
+P14,S05-F000039,S05-F000042,6,0.99230814,true,true,true,false,
+P17,S05-F000021,S05-F000033,14,0.98694474,false,true,true,false,lỗi ảnh
+P20,S04-F000006,S04-F000042,16,0.98383957,false,true,true,false,lỗi ảnh
+P21,S05-F000015,S05-F000036,10,0.98635697,false,true,true,false,
+P23,S04-F000030,S04-F000036,4,0.99637800,true,true,true,false,

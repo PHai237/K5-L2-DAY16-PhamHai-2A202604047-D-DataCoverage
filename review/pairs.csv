@@ -1,0 +1,25 @@
+﻿pair_id,left_id,right_id,phash_distance,dino_cosine,phash_pred,dino_pred,grouped,near_duplicate,notes
+P01,S03-F000021,S03-F000042,6,0.92118490,true,false,true,unknown,"không nhìn rõ để chọn nên chọn bừa; một trong hai ảnh đen, không đủ thông tin"
+P02,S03-F000021,S03-F000030,2,0.93784660,true,false,true,unknown,"không nhìn rõ để chọn nên chọn bừa; một trong hai ảnh đen, không đủ thông tin"
+P03,S03-F000024,S03-F000042,6,0.93811327,true,false,true,true,
+P04,S05-F000024,S05-F000042,20,0.98820108,false,true,true,false,
+P05,S01-F000039,S02-F000006,30,0.69621956,false,false,false,false,
+P06,S04-F000000,S05-F000042,30,0.67620200,false,false,false,false,
+P07,S03-F000021,S03-F000033,4,0.93769974,true,false,true,unknown,"không nhìn rõ để chọn nên chọn bừa; một trong hai ảnh đen, không đủ thông tin"
+P08,S03-F000021,S03-F000036,6,0.93388015,true,false,true,unknown,"không nhìn rõ để chọn nên chọn bừa; một trong hai ảnh đen, không đủ thông tin"
+P09,S05-F000006,S06-F000024,32,0.71095222,false,false,false,false,
+P10,S04-F000009,S04-F000039,14,0.98584265,false,true,true,false,
+P11,S03-F000018,S04-F000027,32,0.30246925,false,false,false,unknown,lỗi ảnh
+P12,S04-F000021,S04-F000042,10,0.98882377,false,true,true,false,lỗi ảnh
+P13,S06-F000030,S06-F000033,0,0.99695224,true,true,true,true,lỗi ảnh
+P14,S05-F000039,S05-F000042,6,0.99230814,true,true,true,false,
+P15,S06-F000039,S06-F000042,0,0.99779856,true,true,true,true,"quá mờ, không nhìn rõ"
+P16,S06-F000000,S06-F000012,2,0.99560839,true,true,true,true,lỗi ảnh
+P17,S05-F000021,S05-F000033,14,0.98694474,false,true,true,false,lỗi ảnh
+P18,S03-F000021,S03-F000039,6,0.93279856,true,false,true,unknown,không nhìn rõ để chọn nên chọn bừa
+P19,S01-F000033,S02-F000012,32,0.70479345,false,false,false,false,
+P20,S04-F000006,S04-F000042,16,0.98383957,false,true,true,false,lỗi ảnh
+P21,S05-F000015,S05-F000036,10,0.98635697,false,true,true,false,
+P22,S03-F000003,S06-F000039,32,0.42932183,false,false,false,unknown,không nhìn rõ để chọn nên chọn bừa
+P23,S04-F000030,S04-F000036,4,0.99637800,true,true,true,false,
+P24,S02-F000009,S02-F000036,4,0.99351931,true,true,true,true,

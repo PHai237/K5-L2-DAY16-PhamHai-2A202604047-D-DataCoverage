@@ -1,0 +1,7 @@
+﻿scene_id,proposed_cell,verified_cell,scene_confirmed,notes
+S01,dem_do_thi,dem_do_thi,true,
+S02,ngay_do_thi,ngay_do_thi,true,
+S03,dem_do_thi,dem_do_thi,true,"ảnh tối hết 10 frame dầu, 5 frame sau sáng hơn nhưng cùng cảnh"
+S04,ngay_cao_toc,ngay_do_thi,true,cảnh di chuyển nhưng khá chậm
+S05,ngay_cao_toc,dem_cao_toc,true,
+S06,dem_cao_toc,unknown,true,"quá mờ, không nhìn rõ"

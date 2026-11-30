@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+data/
+*.part
+
+.fo-venv/
+results/dino_embeddings.npz
+results/zoo_inventory.csv
+
+# Local environments and caches
+.venv*/
+__pycache__/
+*.pyc
+.cache/
+*.bak
+*backup*/
+
+# Raw videos and model weights
+data/videos/
+*.pth
+*.pt
+*.safetensors
+
+# Local databases and secrets
+.fiftyone/
+*.env
+.env

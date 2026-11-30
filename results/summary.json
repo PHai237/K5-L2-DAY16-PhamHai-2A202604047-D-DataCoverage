@@ -1,0 +1,14 @@
+{
+  "pool_images": 90,
+  "known_scene_ids": 6,
+  "unknown_scene_images": 0,
+  "unknown_cell_images": 15,
+  "gap_before_cell_occurrences": 3,
+  "gap_after_cell_occurrences": 7,
+  "pairs_reviewed": 17,
+  "grouped_and_near_duplicate": 5,
+  "grouped_but_not_near_duplicate": 8,
+  "not_grouped_but_near_duplicate": 0,
+  "not_grouped_and_not_near_duplicate": 4,
+  "scene_basis": "verified"
+}
