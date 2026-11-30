@@ -1,6 +1,5 @@
-.venv/
+﻿.venv/
 __pycache__/
-data/
 *.part
 
 .fo-venv/
@@ -25,3 +24,9 @@ data/videos/
 .fiftyone/
 *.env
 .env
+
+# Keep processed data, exclude raw videos
+!/data/
+/data/videos/
+.venv*/
+__pycache__/
