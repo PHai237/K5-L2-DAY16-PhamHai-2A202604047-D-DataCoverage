@@ -1,0 +1,14 @@
+﻿pair_id,left_id,right_id,phash_distance,dino_cosine,phash_pred,dino_pred,grouped,near_duplicate,notes
+P01,S01-F000006,S01-F000036,10,0.98581851,false,true,true,true,
+P03,S12-F000015,S12-F000030,20,0.98987716,false,true,true,true,
+P04,S11-F000006,S11-F000030,12,0.98446333,false,true,true,true,
+P05,S11-F000015,S11-F000033,12,0.98568106,false,true,true,true,
+P06,S11-F000006,S11-F000012,12,0.98569071,false,true,true,true,
+P11,S03-F000021,S03-F000042,6,0.92118400,true,false,true,false,"S03-F000021 không nhìn thấy gì, còn S03-F000042 có thể thấy được cảnh đêm đô thị"
+P12,S03-F000021,S03-F000036,6,0.93387896,true,false,true,false,"S03-F000021 không nhìn thấy gì, còn S03-F000036 có thể thấy được cảnh đêm đô thị"
+P15,S08-F000024,S08-F000030,4,0.99649644,true,true,true,false,có xe mới xuất hiện ở S08-F000030
+P16,S03-F000021,S03-F000039,6,0.93279761,true,false,true,false,"S03-F000021 không nhìn thấy gì, còn S03-F000039 có thể thấy được cảnh đêm đô thị"
+P18,S03-F000024,S03-F000042,6,0.93811357,true,false,true,false,"S03-F000024 nhìn thấy quá mờ, còn S03-F000042 có thể thấy rõ được cảnh đêm đô thị"
+P21,S03-F000021,S03-F000030,2,0.93784624,true,false,true,false,"S03-F000021 không nhìn thấy gì, còn S03-F000030 có thể thấy được cảnh đêm đô thị"
+P23,S03-F000021,S03-F000033,4,0.93769932,true,false,true,false,"S03-F000021 không nhìn thấy gì, còn S03-F000033 có thể thấy được cảnh đêm đô thị"
+P24,S12-F000009,S12-F000033,22,0.98678607,false,true,true,true,
