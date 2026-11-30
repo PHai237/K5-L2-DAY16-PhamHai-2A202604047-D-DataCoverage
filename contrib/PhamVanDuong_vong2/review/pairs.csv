@@ -1,0 +1,25 @@
+﻿pair_id,left_id,right_id,phash_distance,dino_cosine,phash_pred,dino_pred,grouped,near_duplicate,notes
+P01,S01-F000006,S01-F000036,10,0.98581851,false,true,true,true,
+P02,S05-F000039,S07-F000015,34,0.72405803,false,false,false,false,S05-F000039 ban đêm (cao tốc) / S07-F000015 ban ngày (nút giao cao tốc)
+P03,S12-F000015,S12-F000030,20,0.98987716,false,true,true,true,
+P04,S11-F000006,S11-F000030,12,0.98446333,false,true,true,true,
+P05,S11-F000015,S11-F000033,12,0.98568106,false,true,true,true,
+P06,S11-F000006,S11-F000012,12,0.98569071,false,true,true,true,
+P07,S10-F000027,S10-F000030,0,0.99855185,true,true,true,true,
+P08,S06-F000024,S06-F000039,0,0.99456662,true,true,true,true,
+P09,S04-F000000,S10-F000033,32,0.66135216,false,false,false,false,hai khung cảnh khác nhau hoàn toàn 
+P10,S06-F000009,S06-F000018,2,0.99572599,true,true,true,true,
+P11,S03-F000021,S03-F000042,6,0.92118400,true,false,true,false,"S03-F000021 không nhìn thấy gì, còn S03-F000042 có thể thấy được cảnh đêm đô thị"
+P12,S03-F000021,S03-F000036,6,0.93387896,true,false,true,false,"S03-F000021 không nhìn thấy gì, còn S03-F000036 có thể thấy được cảnh đêm đô thị"
+P13,S01-F000030,S10-F000024,28,0.78063560,false,false,false,false,hai khung cảnh khác nhau hoàn toàn
+P14,S06-F000006,S06-F000021,0,0.99357021,true,true,true,true,
+P15,S08-F000024,S08-F000030,4,0.99649644,true,true,true,false,có xe mới xuất hiện ở S08-F000030
+P16,S03-F000021,S03-F000039,6,0.93279761,true,false,true,false,"S03-F000021 không nhìn thấy gì, còn S03-F000039 có thể thấy được cảnh đêm đô thị"
+P17,S02-F000039,S06-F000018,30,0.60048336,false,false,false,false,hai khung cảnh khác nhau
+P18,S03-F000024,S03-F000042,6,0.93811357,true,false,true,false,"S03-F000024 nhìn thấy quá mờ, còn S03-F000042 có thể thấy rõ được cảnh đêm đô thị"
+P19,S10-F000027,S11-F000012,30,0.72499442,false,false,false,false,hai cảnh khác nhau
+P20,S03-F000027,S10-F000018,32,0.65062732,false,false,false,false,hai cảnh khác nhau
+P21,S03-F000021,S03-F000030,2,0.93784624,true,false,true,false,"S03-F000021 không nhìn thấy gì, còn S03-F000030 có thể thấy được cảnh đêm đô thị"
+P22,S09-F000000,S09-F000024,4,0.99601364,true,true,true,true,
+P23,S03-F000021,S03-F000033,4,0.93769932,true,false,true,false,"S03-F000021 không nhìn thấy gì, còn S03-F000033 có thể thấy được cảnh đêm đô thị"
+P24,S12-F000009,S12-F000033,22,0.98678607,false,true,true,true,

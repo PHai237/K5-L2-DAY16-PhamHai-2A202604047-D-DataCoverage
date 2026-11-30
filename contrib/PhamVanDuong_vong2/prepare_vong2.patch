@@ -1,0 +1,54 @@
+diff --git a/prepare.py b/prepare.py
+index 3b2b6fa..d3b27be 100644
+--- a/prepare.py
++++ b/prepare.py
+@@ -14,7 +14,16 @@ SOURCES=[
+  ('S04','Verkehr auf Autobahn A4 bei Bautzen (1).webm','Fiver, der Hellseher','by-sa/4.0','ngay_cao_toc','2022-03-24'),
+  ('S05','Avtocesta.webm','idioterna','by/3.0','ngay_cao_toc','2016-02-19'),
+  ('S06','Traffic on bridge at night.webm','YouTube Editor (https://www.youtube.com/user/Editor)','by/3.0','dem_cao_toc','2013-02-02'),
++ # Thu bù vòng 2 (2026-11-30): bổ sung cảnh độc lập cho các ô thiếu sau vòng 1.
++ ('S07','Ayalon Freeway Azriely Towers View P1150161.ogv','Deror_avi','by-sa/3.0','ngay_cao_toc','2012-06-02'),
++ ('S08','Kiirtee Autobahn.ogv','Sillerkiil','cc0','ngay_cao_toc','2021-04-06'),
++ ('S09','E18 nord for Ramsum, Vestfold.webm','PeterFisk (uploader; no artist field)','by-sa/4.0','ngay_cao_toc','2020-08-13'),
++ ('S10','Moving vehicles in Link road, Cuttack, Odisha.webm','Subhashish Panigrahi','by-sa/3.0','ngay_do_thi','2013-12-26'),
++ ('S11','Praha, provoz v ulici Legerova nedaleko Nuselského mostu.ogv','Juan de Vojníkov','by-sa/3.0','ngay_do_thi','2010-11-14'),
++ ('S12','Cars driving at night.webm','YouTube Editor (https://www.youtube.com/user/Editor)','by/3.0','dem_cao_toc','2013-02-02'),
+ ]
++def lic_url(lic): return 'https://creativecommons.org/publicdomain/zero/1.0/' if lic=='cc0' else 'https://creativecommons.org/licenses/'+lic+'/'
++def lic_label(lic): return 'CC0 1.0' if lic=='cc0' else 'CC '+lic.upper()
+ CELLS=['ngay_do_thi','ngay_cao_toc','dem_do_thi','dem_cao_toc']
+ MANIFEST='sample_id,source_name,source_url,source_version,source_item_id,access_date,license_ref,rights_status,approved_use,rights_checked_on,rights_checked_by,share_allowed,transformations,checksum,role,group_id'.split(',')
+ def urls(name):
+@@ -69,7 +78,7 @@ def extract_frames(path):
+ 
+ def prepare():
+     if (R/'review/scenes.csv').exists(): raise SystemExit('Review exists. To avoid overwriting, use finalize or move review folder first.')
+-    manifest=[]; paths=[]; hashes={}; scenes=[]; groups={}; attribution=['# Nguồn dữ liệu và ghi công','', 'Các frame chỉ dùng local cho bài lab. Không đưa ảnh/video/contact sheet lên repo mặc định. Nếu chia sẻ, ghi công, liên kết giấy phép, thay đổi đã thực hiện và tuân thủ ShareAlike khi áp dụng.','', 'Ngày kiểm tra trang giấy phép bởi ChatGPT: 2026-11-30. Học viên cần kiểm tra lại trước khi dùng.', '']
++    manifest=[]; paths=[]; hashes={}; scenes=[]; groups={}; attribution=['# Nguồn dữ liệu và ghi công','', 'Các frame chỉ dùng local cho bài lab. Không đưa ảnh/video/contact sheet lên repo mặc định. Nếu chia sẻ, ghi công, liên kết giấy phép, thay đổi đã thực hiện và tuân thủ ShareAlike khi áp dụng.','', 'Giấy phép lấy từ metadata Commons API ngày 2026-11-30 (kiểm tra tự động). Học viên cần mở từng trang nguồn kiểm tra lại trước khi dùng.', '']
+     for sid,name,author,lic,proposed,version in SOURCES:
+         page,url=urls(name); p=R/'data/videos'/f'{sid}{Path(name).suffix}'
+         print('Download',sid,name,flush=True);download(url,p)
+@@ -86,12 +95,12 @@ def prepare():
+             a=f'{sid}-F{idx:06d}'; out=folder/f'{a}.jpg'
+             height,width=frame.shape[:2];scale=min(1,960/max(width,height));frame=cv2.resize(frame,(max(1,round(width*scale)),max(1,round(height*scale))),interpolation=cv2.INTER_AREA) if scale<1 else frame
+             require(cv2.imwrite(str(out),frame,[cv2.IMWRITE_JPEG_QUALITY,92]),f'Write failed: {out}')
+-            manifest.append(dict(sample_id=a,source_name='Wikimedia Commons / '+name,source_url=page,source_version=version,source_item_id=f'{name}#decoded_frame={idx}',access_date=date.today().isoformat(),license_ref='https://creativecommons.org/licenses/'+lic+'/',rights_status='review',approved_use='Day16 educational analysis, local',rights_checked_on='2026-11-30',rights_checked_by='ChatGPT (source license page precheck)',share_allowed='no',transformations='FFmpeg sequential frame extraction (stride 3 or 1); max dimension 960 px; JPEG Q92; no audio',checksum='sha256:'+hashlib.sha256(out.read_bytes()).hexdigest(),role='excluded',group_id=sid))
++            manifest.append(dict(sample_id=a,source_name='Wikimedia Commons / '+name,source_url=page,source_version=version,source_item_id=f'{name}#decoded_frame={idx}',access_date=date.today().isoformat(),license_ref=lic_url(lic),rights_status='review',approved_use='Day16 educational analysis, local',rights_checked_on='2026-11-30',rights_checked_by='Commons API metadata precheck (pending human review)',share_allowed='no',transformations='FFmpeg sequential frame extraction (stride 3 or 1); max dimension 960 px; JPEG Q92; no audio',checksum='sha256:'+hashlib.sha256(out.read_bytes()).hexdigest(),role='excluded',group_id=sid))
+             paths.append(dict(sample_id=a,path=out.relative_to(R).as_posix()));groups[a]=sid;hashes[a]=phash(cv2.imread(str(out)));items.append((a,out))
+         print(f'{sid}: extracted {len(items)} real decoded frames',flush=True)
+         require(len(items)==15,f'{sid}: only {len(items)} frames, expected 15')
+         sheet(items,R/'data/review'/f'{sid}.jpg');scenes.append(dict(scene_id=sid,proposed_cell=proposed,verified_cell='',scene_confirmed='',notes=''))
+-        attribution += [f'- **{sid}**: [{name}]({page}) — {author}; [CC {lic.upper()}](https://creativecommons.org/licenses/{lic}/); upload/version {version}. Extracted frames, resized, JPEG.']
++        attribution += [f'- **{sid}**: [{name}]({page}) — {author}; [{lic_label(lic)}]({lic_url(lic)}); upload/version {version}. Extracted frames, resized, JPEG.']
+     write('data_manifest.csv',MANIFEST,manifest);write('image_paths.csv',['sample_id','path'],paths)
+     write('evidence/quota.csv',['cell_id','target'],[dict(cell_id=c,target=3) for c in CELLS]);write('review/scenes.csv',['scene_id','proposed_cell','verified_cell','scene_confirmed','notes'],scenes)
+     bypath={x['sample_id']:R/x['path'] for x in paths}
+@@ -104,7 +113,7 @@ def prepare():
+         pairs.append(dict(pair_id=ref,left_id=a,right_id=b,phash_distance=dist,grouped=str(groups[a]==groups[b]).lower(),near_duplicate='',notes=''))
+     write('review/pairs.csv',['pair_id','left_id','right_id','phash_distance','grouped','near_duplicate','notes'],pairs)
+     (R/'SOURCES.md').write_text('\n'.join(attribution)+'\n',encoding='utf-8')
+-    cfg=json.loads((R/'submission.json').read_text(encoding='utf-8'));cfg['status']='partial';cfg['protocol'].update(pool='Wikimedia traffic clips, 6 short segments x 15 frames',coverage_axes=['anh_sang','loai_duong']);(R/'submission.json').write_text(json.dumps(cfg,indent=2,ensure_ascii=False),encoding='utf-8')
++    cfg=json.loads((R/'submission.json').read_text(encoding='utf-8'));cfg['status']='partial';cfg['protocol'].update(pool=f'Wikimedia traffic clips, {len(SOURCES)} short segments x 15 frames',coverage_axes=['anh_sang','loai_duong']);(R/'submission.json').write_text(json.dumps(cfg,indent=2,ensure_ascii=False),encoding='utf-8')
+     print('Prepared',len(manifest),'frames. Review images in data/review and fill review/*.csv, then finalize.')
+ def finalize(reviewer):
+     require(bool(reviewer.strip()),'Provide name of actual student reviewer')

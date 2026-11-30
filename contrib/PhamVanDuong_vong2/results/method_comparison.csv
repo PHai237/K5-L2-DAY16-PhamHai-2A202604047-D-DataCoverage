@@ -1,0 +1,4 @@
+﻿method,n,tp,fp,fn,tn,precision,recall,f1
+pHash,24,5,7,6,6,0.4167,0.4545,0.4348
+DINOv3,24,11,1,0,12,0.9167,1.0,0.9565
+Scene metadata,24,11,7,0,6,0.6111,1.0,0.7586

@@ -1,0 +1,13 @@
+﻿scene_id,proposed_cell,verified_cell,scene_confirmed,notes
+S01,dem_do_thi,dem_do_thi,true,
+S02,ngay_do_thi,ngay_do_thi,true,
+S03,dem_do_thi,dem_do_thi,true,"ban đầu khung hình chỉ có màu đen, về sau mới hiển thị cảnh đường phố"
+S04,ngay_cao_toc,ngay_do_thi,true,
+S05,ngay_cao_toc,dem_cao_toc,true,"cao tốc ban đêm, camera cố định, không có chuyển cảnh"
+S06,dem_cao_toc,unknown,true,"chỉ thấy được ban đêm, không rõ ở đô thị hay cao tốc"
+S07,ngay_cao_toc,ngay_cao_toc,true,
+S08,ngay_cao_toc,ngay_cao_toc,true,
+S09,ngay_cao_toc,ngay_cao_toc,true,
+S10,ngay_do_thi,ngay_do_thi,true,
+S11,ngay_do_thi,ngay_do_thi,true,
+S12,dem_cao_toc,dem_cao_toc,true,
