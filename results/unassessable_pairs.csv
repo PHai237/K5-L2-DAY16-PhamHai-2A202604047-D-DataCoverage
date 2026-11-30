@@ -1,8 +1,1 @@
 ﻿pair_id,left_id,right_id,phash_distance,dino_cosine,phash_pred,dino_pred,grouped,near_duplicate,notes
-P01,S03-F000021,S03-F000042,6,0.92118490,true,false,true,unknown,"không nhìn rõ để chọn nên chọn bừa; một trong hai ảnh đen, không đủ thông tin"
-P02,S03-F000021,S03-F000030,2,0.93784660,true,false,true,unknown,"không nhìn rõ để chọn nên chọn bừa; một trong hai ảnh đen, không đủ thông tin"
-P07,S03-F000021,S03-F000033,4,0.93769974,true,false,true,unknown,"không nhìn rõ để chọn nên chọn bừa; một trong hai ảnh đen, không đủ thông tin"
-P08,S03-F000021,S03-F000036,6,0.93388015,true,false,true,unknown,"không nhìn rõ để chọn nên chọn bừa; một trong hai ảnh đen, không đủ thông tin"
-P11,S03-F000018,S04-F000027,32,0.30246925,false,false,false,unknown,lỗi ảnh
-P18,S03-F000021,S03-F000039,6,0.93279856,true,false,true,unknown,không nhìn rõ để chọn nên chọn bừa
-P22,S03-F000003,S06-F000039,32,0.42932183,false,false,false,unknown,không nhìn rõ để chọn nên chọn bừa

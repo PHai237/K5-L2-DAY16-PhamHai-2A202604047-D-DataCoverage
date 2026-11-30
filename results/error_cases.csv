@@ -1,10 +1,13 @@
 ﻿pair_id,left_id,right_id,phash_distance,dino_cosine,phash_pred,dino_pred,grouped,near_duplicate,notes
+P01,S03-F000021,S03-F000042,6,0.92118490,true,false,true,true,"Cùng khung phố, cùng góc máy; ảnh A tối hơn do phơi sáng, vẫn nhận ra nội dung. Nhất quán với P03."
+P02,S03-F000021,S03-F000030,2,0.93784660,true,false,true,true,"Cùng khung phố, cùng góc máy; ảnh A tối hơn do phơi sáng, vẫn nhận ra nội dung. Nhất quán với P03."
 P03,S03-F000024,S03-F000042,6,0.93811327,true,false,true,true,
-P04,S05-F000024,S05-F000042,20,0.98820108,false,true,true,false,
-P10,S04-F000009,S04-F000039,14,0.98584265,false,true,true,false,
-P12,S04-F000021,S04-F000042,10,0.98882377,false,true,true,false,lỗi ảnh
-P14,S05-F000039,S05-F000042,6,0.99230814,true,true,true,false,
-P17,S05-F000021,S05-F000033,14,0.98694474,false,true,true,false,lỗi ảnh
-P20,S04-F000006,S04-F000042,16,0.98383957,false,true,true,false,lỗi ảnh
-P21,S05-F000015,S05-F000036,10,0.98635697,false,true,true,false,
-P23,S04-F000030,S04-F000036,4,0.99637800,true,true,true,false,
+P04,S05-F000024,S05-F000042,20,0.98820108,false,true,true,true,"Camera cố định, cùng bố cục; chỉ khác vị trí xe và đèn trên cao tốc."
+P07,S03-F000021,S03-F000033,4,0.93769974,true,false,true,true,"Cùng khung phố, cùng góc máy; ảnh A tối hơn do phơi sáng, vẫn nhận ra nội dung. Nhất quán với P03."
+P08,S03-F000021,S03-F000036,6,0.93388015,true,false,true,true,"Cùng khung phố, cùng góc máy; ảnh A tối hơn do phơi sáng, vẫn nhận ra nội dung. Nhất quán với P03."
+P10,S04-F000009,S04-F000039,14,0.98584265,false,true,true,true,"Camera cố định, cùng bố cục cánh đồng và cao tốc; chỉ xe tải dịch chuyển. Ảnh bình thường, không lỗi."
+P12,S04-F000021,S04-F000042,10,0.98882377,false,true,true,true,"Camera cố định, cùng bố cục cánh đồng và cao tốc; chỉ xe tải dịch chuyển. Ảnh bình thường, không lỗi."
+P17,S05-F000021,S05-F000033,14,0.98694474,false,true,true,true,"Camera cố định, cùng bố cục; chỉ khác vị trí xe và đèn trên cao tốc."
+P18,S03-F000021,S03-F000039,6,0.93279856,true,false,true,true,"Cùng khung phố, cùng góc máy; ảnh A tối hơn do phơi sáng, vẫn nhận ra nội dung. Nhất quán với P03."
+P20,S04-F000006,S04-F000042,16,0.98383957,false,true,true,true,"Camera cố định, cùng bố cục cánh đồng và cao tốc; chỉ xe tải dịch chuyển. Ảnh bình thường, không lỗi."
+P21,S05-F000015,S05-F000036,10,0.98635697,false,true,true,true,"Camera cố định, cùng bố cục; chỉ khác vị trí xe và đèn trên cao tốc."

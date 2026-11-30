@@ -11,7 +11,7 @@ def read(name):
 def write(name, fields, rows):
     p=R/name; p.parent.mkdir(parents=True, exist_ok=True)
     with p.open('w', encoding='utf-8-sig', newline='') as f:
-        w=csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(rows)
+        w=csv.DictWriter(f, fieldnames=fields, lineterminator='\n'); w.writeheader(); w.writerows(rows)
 
 def require(ok,msg):
     if not ok: raise ValueError(msg)

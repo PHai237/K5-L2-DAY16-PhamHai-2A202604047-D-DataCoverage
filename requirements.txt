@@ -2,3 +2,4 @@ opencv-python>=4.10,<5
 numpy>=1.26,<3
 Pillow>=10,<13
 timm>=1.0.20,<2
+imageio-ffmpeg>=0.5,<1

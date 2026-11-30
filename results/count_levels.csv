@@ -1,0 +1,7 @@
+﻿cell_id,target,raw_images,unique_sha256,phash_clusters,verified_scenes,redundancy_raw_to_clusters,gap_by_raw,gap_by_clusters,gap_by_scenes
+ngay_do_thi,3,15,15,1,1,0.933,0,2,2
+ngay_cao_toc,3,15,15,3,1,0.8,0,0,2
+dem_do_thi,3,30,24,3,2,0.9,0,0,1
+dem_cao_toc,3,15,15,4,1,0.733,0,0,2
+unknown,,15,15,1,1,0.933,,,
+TOTAL,12,90,84,12,6,0.867,0,2,7
