@@ -1,5 +1,5 @@
 """Local browser review (no upload); save actual human judgments and finalize."""
-import html, json, secrets, webbrowser, urllib.parse, mimetypes
+import argparse, html, json, secrets, webbrowser, urllib.parse, mimetypes
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from analyze import R, read, write, require
@@ -21,14 +21,19 @@ def page(scenes,pairs,paths,token):
 
 def apply(data,scenes,pairs,token):
     require(data.get('token')==token,'Invalid form token');reviewer=data.get('reviewer','').strip();require(reviewer and data.get('rights')=='yes','Missing rights confirmation or reviewer')
-    for r in scenes:
+    # Invalid forms must not change existing judgments in memory.
+    scene_updates=[dict(r) for r in scenes];pair_updates=[dict(r) for r in pairs]
+    for r in scene_updates:
         sid=r['scene_id'];cell=data.get('cell_'+sid,'');require(cell in CELLS+['unknown'] and data.get('scene_'+sid)=='true','Missing scene verification: '+sid);r.update(verified_cell=cell,scene_confirmed='true',notes=data.get('sn_'+sid,''))
-    for r in pairs:
+    for r in pair_updates:
         pid=r['pair_id'];v=data.get('pair_'+pid,'');require(v in ('true','false','unknown'),'Missing pair: '+pid);r.update(near_duplicate=v,notes=data.get('pn_'+pid,''))
-    write('review/scenes.csv',list(scenes[0]),scenes);write('review/pairs.csv',list(pairs[0]),pairs)
+    write('review/scenes.csv',list(scene_updates[0]),scene_updates);write('review/pairs.csv',list(pair_updates[0]),pair_updates)
+    scenes[:]=scene_updates;pairs[:]=pair_updates
     finalize(reviewer);evaluate()
 
 def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--data-root',type=Path);args=parser.parse_args()
+    local=args.data_root.resolve() if args.data_root else R
     require((R/'results/model_run.json').exists(),'Run compare.py compare first')
     scenes=read('review/scenes.csv');pairs=read('review/pairs.csv');paths={r['sample_id']:r['path'] for r in read('image_paths.csv')};token=secrets.token_urlsafe(24)
     allowed=set(paths.values())|{f'data/review/{r["scene_id"]}.jpg' for r in scenes}
@@ -41,7 +46,7 @@ def main():
             if p=='/':self.send(page(scenes,pairs,paths,token))
             elif p=='/sources':self.send((R/'SOURCES.md').read_bytes(),'text/plain; charset=utf-8')
             elif p=='/report' and (R/'results/REPORT_RESULTS.md').exists():self.send((R/'results/REPORT_RESULTS.md').read_bytes(),'text/plain; charset=utf-8')
-            elif p.lstrip('/') in allowed and (R/p.lstrip('/')).is_file():self.send((R/p.lstrip('/')).read_bytes(),'image/jpeg')
+            elif p.lstrip('/') in allowed and (local/p.lstrip('/')).is_file():self.send((local/p.lstrip('/')).read_bytes(),'image/jpeg')
             else:self.send('Not found',status=404)
         def do_POST(self):
             try:

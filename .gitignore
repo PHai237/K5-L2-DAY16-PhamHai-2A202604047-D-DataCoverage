@@ -1,39 +1,75 @@
-﻿.venv/
-__pycache__/
-*.part
+# Raw and derived media, including contact sheets and dataset copies
+data/
+datasets/
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.bmp
+*.tif
+*.tiff
+*.gif
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.webm
+*.ogv
+*.mpeg
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.bz2
+*.xz
 
-.fo-venv/
-results/dino_embeddings.npz
+# Embeddings, arrays and model weights
+*.npz
+*.npy
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.ckpt
+*.bin
+*.pkl
+*.pickle
+*.h5
+*.parquet
+*.arrow
+*embedding*
+*weights*
+*contact*sheet*
+
+# Python environments, caches, local databases and backups
+.venv*/
+.fo-venv*/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.fiftyone/
+*.db
+*.sqlite*
+*.part
+*.tmp
+*.bak
+*backup*
+*.orig
+*.rej
+.ipynb_checkpoints/
 results/zoo_inventory.csv
 
-# Local environments and caches
-.venv*/
-__pycache__/
-*.pyc
-.cache/
-*.bak
-*backup*/
-
-# Raw videos and model weights
-data/videos/
-*.pth
-*.pt
-*.safetensors
-
-# Local databases and secrets
-.fiftyone/
-*.env
+# Secrets and local configuration
 .env
-
-# Keep processed data, exclude raw videos
-!/data/
-/data/videos/
-.venv*/
-__pycache__/
-
-/data/
-
-/data/
-
-/data/
-/data.zip
+.env.*
+*.env
+*.pem
+*.key
+credentials*.json
+secrets*.json

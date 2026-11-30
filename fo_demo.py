@@ -1,5 +1,6 @@
 """Optional FiftyOne inspection. Does not modify the graded pool or review labels."""
 import argparse, json, math, hashlib
+from pathlib import Path
 from collections import defaultdict
 import numpy as np
 from analyze import R, read, write, require
@@ -35,17 +36,18 @@ def candidate_clusters(ids, pairs, threshold):
     return out
 
 
-def load_inputs():
+def load_inputs(data_root=None):
+    local = Path(data_root).resolve() if data_root else R
     require((R/'results/model_run.json').is_file(),'Run run.ps1 first')
-    require((R/'results/dino_embeddings.npz').is_file(),'Missing embeddings. Use the new ZIP and run compare.py compare before human review.')
-    with np.load(R/'results/dino_embeddings.npz',allow_pickle=False) as f:
+    require((local/'results/dino_embeddings.npz').is_file(),'Missing local embeddings; provide --data-root pointing to the existing experiment. Do not rerun comparison over saved judgments.')
+    with np.load(local/'results/dino_embeddings.npz',allow_pickle=False) as f:
         ids=f['sample_ids'].tolist();vec=f['embeddings'].copy()
     require(len(ids)>1 and len(set(ids))==len(ids) and vec.shape==(len(ids),384) and np.isfinite(vec).all(),'Invalid embeddings')
     require(np.allclose(np.linalg.norm(vec,axis=1),1,atol=1e-4),'Embeddings must be normalized')
     paths={r['sample_id']:r['path'] for r in read('image_paths.csv')};manifest={r['sample_id']:r for r in read('data_manifest.csv')}
     require(set(ids)==set(paths)==set(manifest),'Dataset changed; IDs mismatch')
     for i in ids:
-        p=R/paths[i];require(p.is_file() and 'sha256:'+hashlib.sha256(p.read_bytes()).hexdigest()==manifest[i]['checksum'],'Missing/changed image: '+i)
+        p=local/paths[i];require(p.is_file() and 'sha256:'+hashlib.sha256(p.read_bytes()).hexdigest()==manifest[i]['checksum'],'Missing/changed image: '+i)
     meta=json.loads((R/'results/model_run.json').read_text(encoding='utf-8'))
     scores=candidate_clusters(ids,read('results/all_pair_scores.csv'),float(meta['dino_min']))
     scenes={r['scene_id']:r for r in read('review/scenes.csv')}
@@ -63,15 +65,16 @@ def load_inputs():
     return rows,vec
 
 
-def demo(port):
+def demo(port, data_root=None):
     import fiftyone as fo
     import fiftyone.brain as fob
-    rows,vec=load_inputs()
+    rows,vec=load_inputs(data_root)
+    local = Path(data_root).resolve() if data_root else R
     write('results/fo_candidates.csv',list(rows[0]),rows)
     ds=fo.Dataset() # temporary; do not delete any existing user datasets
     samples=[]
     for row in rows:
-        s=fo.Sample(filepath=str((R/row['path']).resolve()))
+        s=fo.Sample(filepath=str((local/row['path']).resolve()))
         for k,v in row.items():
             if k not in ('path','review_error_tags'):s[k]=v
         s.tags=['cluster_candidate' if row['cluster_size']>1 else 'singleton'] + (["scene_verified"] if row['verified_scene_id']!='unknown' else ['scene_unverified']) + [t for t in row['review_error_tags'].split(';') if t]
@@ -107,8 +110,8 @@ def zoo(port):
 if __name__=='__main__':
     import multiprocessing
     multiprocessing.freeze_support()
-    p=argparse.ArgumentParser();p.add_argument('mode',choices=['demo','zoo','export']);p.add_argument('--port',type=int,default=5151);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=['demo','zoo','export']);p.add_argument('--port',type=int,default=5151);p.add_argument('--data-root',type=Path);args=p.parse_args()
     if args.mode=='export':
-        rows,_=load_inputs();write('results/fo_candidates.csv',list(rows[0]),rows)
-    elif args.mode=='demo':demo(args.port)
+        rows,_=load_inputs(args.data_root);write('results/fo_candidates.csv',list(rows[0]),rows)
+    elif args.mode=='demo':demo(args.port,args.data_root)
     else:zoo(args.port)

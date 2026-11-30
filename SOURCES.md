@@ -2,7 +2,7 @@
 
 Các frame chỉ dùng local cho bài lab. Không đưa ảnh/video/contact sheet lên repo mặc định. Nếu chia sẻ, ghi công, liên kết giấy phép, thay đổi đã thực hiện và tuân thủ ShareAlike khi áp dụng.
 
-Ngày kiểm tra trang giấy phép bởi ChatGPT: 2026-11-30. Học viên cần kiểm tra lại trước khi dùng.
+Manifest ghi Phạm Hải đã kiểm quyền sử dụng ngày 2026-11-30 (`allowed/pool`, `share_allowed=no`). Danh mục nguồn phục vụ đối chiếu; repo không phân phối ảnh/video, contact sheet, embedding hoặc weights. Mô hình có điều khoản riêng: https://huggingface.co/timm/vit_small_patch16_dinov3.lvd1689m/blob/main/LICENSE.md.
 
 - **S01**: [Hanoi traffic.ogv](https://commons.wikimedia.org/wiki/File:Hanoi_traffic.ogv) — Nick Nguyen; [CC BY-SA/2.0](https://creativecommons.org/licenses/by-sa/2.0/); upload/version 2010-06-26. Extracted frames, resized, JPEG.
 - **S02**: [Street traffic.webm](https://commons.wikimedia.org/wiki/File:Street_traffic.webm) — YouTube Editor (https://www.youtube.com/user/Editor); [CC BY/3.0](https://creativecommons.org/licenses/by/3.0/); upload/version 2013-02-02. Extracted frames, resized, JPEG.

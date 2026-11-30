@@ -20,7 +20,7 @@ Pool: 90 ảnh; 6 cảnh đã xác minh; 15 ảnh chưa rõ ô.
 ## Ca sai / bất đồng
 - P01 (S03-F000021, S03-F000042): pHash=true, DINOv3=false, metadata=true, kiểm mắt=true. Ghi chú: Cùng khung phố, cùng góc máy; ảnh A tối hơn do phơi sáng, vẫn nhận ra nội dung. Nhất quán với P03.
 - P02 (S03-F000021, S03-F000030): pHash=true, DINOv3=false, metadata=true, kiểm mắt=true. Ghi chú: Cùng khung phố, cùng góc máy; ảnh A tối hơn do phơi sáng, vẫn nhận ra nội dung. Nhất quán với P03.
-- P03 (S03-F000024, S03-F000042): pHash=true, DINOv3=false, metadata=true, kiểm mắt=true. Ghi chú: 
+- P03 (S03-F000024, S03-F000042): pHash=true, DINOv3=false, metadata=true, kiểm mắt=true. Ghi chú:
 - P04 (S05-F000024, S05-F000042): pHash=false, DINOv3=true, metadata=true, kiểm mắt=true. Ghi chú: Camera cố định, cùng bố cục; chỉ khác vị trí xe và đèn trên cao tốc.
 - P07 (S03-F000021, S03-F000033): pHash=true, DINOv3=false, metadata=true, kiểm mắt=true. Ghi chú: Cùng khung phố, cùng góc máy; ảnh A tối hơn do phơi sáng, vẫn nhận ra nội dung. Nhất quán với P03.
 - P08 (S03-F000021, S03-F000036): pHash=true, DINOv3=false, metadata=true, kiểm mắt=true. Ghi chú: Cùng khung phố, cùng góc máy; ảnh A tối hơn do phơi sáng, vẫn nhận ra nội dung. Nhất quán với P03.

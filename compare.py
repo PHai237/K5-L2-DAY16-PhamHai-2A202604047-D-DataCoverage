@@ -103,7 +103,7 @@ def evaluate():
     text+=['','## Thu bù']
     for r in cov:
         if int(r['gap_after']):text.append(f"- {r['cell_id']}: thu thêm tối thiểu {r['gap_after']} cảnh độc lập, không chỉ thêm frame từ clip cũ.")
-    (R/'results/REPORT_RESULTS.md').write_text('\n'.join(text)+'\n',encoding='utf-8')
+    (R/'results/REPORT_RESULTS.md').write_text('\n'.join(line.rstrip() for line in text)+'\n',encoding='utf-8')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('mode',choices=['compare','evaluate']);p.add_argument('--device',default='cpu',choices=['cpu','cuda']);a=p.parse_args()
